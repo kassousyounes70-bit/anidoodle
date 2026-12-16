@@ -1,0 +1,28 @@
+name: Pack node_modules
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 18
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+
+      - name: Install dependencies and zip
+        working-directory: skills/anidoodle/engine
+        run: |
+          npm install --omit=optional
+          zip -r -q ../../../node_modules.zip node_modules
+
+      - name: Upload node_modules.zip
+        uses: actions/upload-artifact@v4
+        with:
+          name: node_modules
+          path: node_modules.zip
